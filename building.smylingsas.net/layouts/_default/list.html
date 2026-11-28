@@ -1,6 +1,6 @@
 {{ define "main" }}
 <div class="container">    
-    <div class="layout layout--list">
+    <div class="layout layout--list" {{ if eq .Kind "term" }}data-pagefind-body{{ end }}>
         {{ partial "hero.html" . }}
 
         <section class="cards">
