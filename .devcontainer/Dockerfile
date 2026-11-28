@@ -1,5 +1,8 @@
 FROM node:22
 
+# Make the Corepack-managed pnpm command available directly.
+RUN corepack enable pnpm
+
 # Install basic development tools
 RUN apt update && apt install -y less man-db sudo
 

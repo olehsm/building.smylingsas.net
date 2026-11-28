@@ -106,4 +106,4 @@ params:
     defaultDateformat: "2006-01-02"
 
 pagination:
-    pagerSize: 10
+    pagerSize: 9

@@ -1,6 +1,7 @@
 {
     "name": "building.smylingsas.net",
     "version": "1.0.0",
+    "packageManager": "pnpm@10.9.0",
     "main": "index.js",
     "keywords": [],
     "author": "",
@@ -10,12 +11,12 @@
         "buildTags": "extended"
     },
     "scripts": {
-        "start": "npm run build:ts:watch & hugo server --environment development --disableFastRender --ignoreCache --noHTTPCache --buildDrafts --cleanDestinationDir",
+        "start": "tsc --watch & hugo server --environment development --disableFastRender --ignoreCache --noHTTPCache --buildDrafts --cleanDestinationDir",
         "hugo": "hugo",
         "build:ts": "tsc",
         "build:ts:watch": "tsc --watch",
-        "build:dev": "npm run build:ts && hugo --environment development",
-        "build:prod": "npm run build:ts && hugo --environment production --minify && pagefind --site public",
+        "build:dev": "tsc && hugo --environment development",
+        "build:prod": "tsc && hugo --environment production --minify && pagefind --site public",
         "pagefind": "pagefind --site public --output-subdir ../static/pagefind"
     },
     "dependencies": {

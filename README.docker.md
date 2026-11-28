@@ -30,9 +30,13 @@ Example (local dev):
 
 ```bash
 cd building.smylingsas.net
-npm install
-npm start   # runs `hugo server` (live reload)
+pnpm install
+pnpm start   # runs `hugo server` (live reload)
 ```
+
+The dev container enables the `pnpm` command automatically. On a local Node.js
+installation with Corepack, enable it once with `corepack enable pnpm`; then use
+`pnpm` directly.
 
 Security and maintenance
 ------------------------

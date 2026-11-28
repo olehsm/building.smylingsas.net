@@ -36,7 +36,7 @@ RUN set -eux; \
     /usr/local/bin/hugo version
 
 # Install JS deps and build site (Hugo + Pagefind)
-RUN npm ci --no-audit --no-fund && npm run hugo:build
+RUN corepack pnpm install --frozen-lockfile && corepack pnpm run build:prod
 
 
 FROM nginx:stable-alpine

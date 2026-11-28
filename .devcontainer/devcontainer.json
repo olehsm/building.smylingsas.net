@@ -17,5 +17,5 @@
         }
     },
     "workspaceFolder": "building.smylingsas.net",
-    "postCreateCommand": "cd building.smylingsas.net && npm install"
+    "postCreateCommand": "cd building.smylingsas.net && pnpm install"
 }
