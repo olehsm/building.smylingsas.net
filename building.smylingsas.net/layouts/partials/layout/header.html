@@ -7,23 +7,25 @@
 
 <!-- Center Section: Search -->
 <div class="header-center">
-    <div class="navigation-controller">
+    {{ if or .Next .Prev }}
+    <nav class="navigation-controller" aria-label="Artikkelnavigasjon">
         {{ with .Next }}
-            <a href="{{ .RelPermalink }}" class="nav-button" title="Gå til {{ .Title }}" aria-label="Forrige">
+            <a href="{{ .RelPermalink }}" class="nav-button" title="Gå til {{ .Title }}" aria-label="Forrige artikkel: {{ .Title }}">
                 <span>
                     {{ partial "icons/left-arrow.svg.html" . }}
                 </span>
             </a>
         {{ end }}
         {{ with .Prev }}
-            <a href="{{ .RelPermalink }}" class="nav-button" title="Gå til {{ .Title }}" aria-label="Neste">
+            <a href="{{ .RelPermalink }}" class="nav-button" title="Gå til {{ .Title }}" aria-label="Neste artikkel: {{ .Title }}">
                 <span>
                     {{ partial "icons/right-arrow.svg.html" . }}
                 </span>
             </a> 
         {{ end }}
-    </div>
-    <input type="text" id="searchInput" placeholder="Søk..." />
+    </nav>
+    {{ end }}
+    <input type="search" id="searchInput" aria-label="Søk på nettstedet" aria-controls="searchDialog" placeholder="Søk..." autocomplete="off" />
 </div>
 
 <!-- Right Section: Icons -->

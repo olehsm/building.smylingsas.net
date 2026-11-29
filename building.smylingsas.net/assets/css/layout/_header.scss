@@ -34,7 +34,8 @@
 
 
 .header {
-    input[type="text"] {
+    input[type="text"],
+    input[type="search"] {
         flex: 1;
         padding-block: 0.375em;
         padding-inline: 0.625em;
@@ -46,7 +47,8 @@
         opacity: 0.5;
     }
 
-    input[type="text"]::placeholder {
+    input[type="text"]::placeholder,
+    input[type="search"]::placeholder {
         font-weight: bold;
         opacity: 0.5;
         color: var(--text-color);

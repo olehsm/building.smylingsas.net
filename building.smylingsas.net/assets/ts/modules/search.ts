@@ -5,6 +5,7 @@ export function initSearch(): void {
     if (!input || !dialog) {
         return;
     }
+    const searchDialog = dialog;
 
     function findPagefindInput(): HTMLInputElement | null {
         const container = document.getElementById("search");
@@ -20,28 +21,42 @@ export function initSearch(): void {
         return true;
     }
 
-    input.addEventListener("input", (): void => {
-        const val = input.value || "";
-        if (val.trim() === "") return;
+    function openSearch(value: string): void {
+        if (!searchDialog.open) searchDialog.showModal();
 
-        if (!dialog.open) {
-            dialog.showModal();
-            let attempts = 0;
-            const tryPopulate = (): void => {
-                attempts += 1;
-                const ok = setPagefindValue(val);
-                if (ok) {
-                    const pf = findPagefindInput();
-                    if (pf) pf.focus();
-                    return;
+        let attempts = 0;
+        const populate = (): void => {
+            if (!searchDialog.open) return;
+            attempts += 1;
+            const pfInput = findPagefindInput();
+            if (pfInput) {
+                if (pfInput.value !== value) {
+                    pfInput.value = value;
+                    pfInput.dispatchEvent(new Event("input", { bubbles: true }));
                 }
-                if (attempts < 10) {
-                    setTimeout(tryPopulate, 50);
-                }
-            };
-            setTimeout(tryPopulate, 50);
+                pfInput.focus();
+            } else if (attempts < 10) {
+                window.setTimeout(populate, 50);
+            }
+        };
+        populate();
+    }
+
+    input.addEventListener("input", (): void => {
+        const value = input.value || "";
+        if (value.trim() === "" && !searchDialog.open) return;
+
+        if (!searchDialog.open) {
+            openSearch(value);
         } else {
-            setPagefindValue(val);
+            setPagefindValue(value);
+        }
+    });
+
+    document.addEventListener("keydown", (event: KeyboardEvent): void => {
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+            event.preventDefault();
+            openSearch(input.value);
         }
     });
 }

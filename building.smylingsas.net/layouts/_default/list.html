@@ -22,21 +22,21 @@
                 </ul>    
         </section>
 
-        <section class="pagination">
-                <div class="pagination-controlls">
+        <div class="pagination">
+            <nav class="pagination-controlls" aria-label="Sidevalg">
                     {{ if $paginator.HasPrev }}
-                        <a href="{{ $paginator.Prev.URL }}" class="prev"><</a>
+                        <a href="{{ $paginator.Prev.URL }}" class="prev" aria-label="Forrige side">Forrige</a>
                     {{ end }}
 
                     {{ range $paginator.Pagers }}
-                        <a href="{{ .URL }}" class="{{ if eq . $paginator }}active{{ end }}">{{ .PageNumber }}</a>
+                        <a href="{{ .URL }}" class="{{ if eq . $paginator }}active{{ end }}"{{ if eq . $paginator }} aria-current="page"{{ end }} aria-label="Side {{ .PageNumber }}">{{ .PageNumber }}</a>
                     {{ end }}
 
                     {{ if $paginator.HasNext }}
-                        <a href="{{ $paginator.Next.URL }}" class="next">></a>
+                        <a href="{{ $paginator.Next.URL }}" class="next" aria-label="Neste side">Neste</a>
                     {{ end }} 
-                </div>
-        </section>
+            </nav>
+        </div>
     </div>
 </div>    
 {{ end }}
