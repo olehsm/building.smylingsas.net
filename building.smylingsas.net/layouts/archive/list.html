@@ -5,11 +5,11 @@
 
         <section class="cards">
                 <div class="cards-toolbar">
-                    <div class="layout-toggle">
-                        <button id="grid-view-btn" class="layout-button active" type="button" aria-label="Grid view">
+                    <div class="layout-toggle" role="group" aria-label="Card layout">
+                        <button id="grid-view-btn" class="layout-button active" type="button" aria-label="Grid view" aria-pressed="true">
                             {{ partial "icons/grid.svg.html" . }}
                         </button>
-                        <button id="list-view-btn" class="layout-button" type="button" aria-label="List view">
+                        <button id="list-view-btn" class="layout-button" type="button" aria-label="List view" aria-pressed="false">
                             {{ partial "icons/list.svg.html" . }}
                         </button>
                     </div>

@@ -1,7 +1,19 @@
 const STORAGE_KEY = "site-theme-preference";
+type ThemePreference = "light" | "dark" | "auto";
 
-function getStoredPreference(): string | null {
-    return localStorage.getItem(STORAGE_KEY);
+const THEME_LABELS: Record<ThemePreference, string> = {
+    auto: "automatisk",
+    light: "lyst",
+    dark: "mørkt",
+};
+
+function isThemePreference(pref: string): pref is ThemePreference {
+    return pref === "light" || pref === "dark" || pref === "auto";
+}
+
+function getStoredPreference(): ThemePreference | null {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    return stored && isThemePreference(stored) ? stored : null;
 }
 
 function getSystemPrefersDark(): boolean {
@@ -15,7 +27,7 @@ function getSystemPrefersDark(): boolean {
     }
 }
 
-function applyEffectiveTheme(pref: string): void {
+function applyEffectiveTheme(pref: ThemePreference): void {
     let effective = pref;
     if (pref === "auto") {
         effective = getSystemPrefersDark() ? "dark" : "light";
@@ -24,7 +36,7 @@ function applyEffectiveTheme(pref: string): void {
 }
 
 export function setThemePref(pref: string): void {
-    if (!["light", "dark", "auto"].includes(pref)) return;
+    if (!isThemePreference(pref)) return;
     if (pref === "auto") {
         localStorage.removeItem(STORAGE_KEY);
     } else {
@@ -66,13 +78,17 @@ export function wireThemeToggle(): void {
     const btn = document.getElementById("themeToggleBtn");
     if (!btn) return;
 
-    function getPref(): string {
+    function getPref(): ThemePreference {
         return getStoredPreference() || "auto";
     }
 
-    function updateButtonUI(pref: string): void {
+    function updateButtonUI(pref: ThemePreference): void {
         btn!.dataset.themePref = pref;
-        btn!.setAttribute("aria-label", `Tema: ${pref}`);
+        btn!.setAttribute("aria-label", `Tema: ${THEME_LABELS[pref]}`);
+        btn!.setAttribute(
+            "aria-description",
+            "Trykk for å bytte mellom automatisk, lyst og mørkt tema.",
+        );
         const autoIcon = btn!.querySelector(".theme-icon-auto");
         const lightIcon = btn!.querySelector(".theme-icon-light");
         const darkIcon = btn!.querySelector(".theme-icon-dark");
@@ -87,7 +103,7 @@ export function wireThemeToggle(): void {
         e.preventDefault();
         (e as MouseEvent).stopPropagation();
         const current = getPref();
-        const order = ["auto", "light", "dark"];
+        const order: ThemePreference[] = ["auto", "light", "dark"];
         const next = order[(order.indexOf(current) + 1) % order.length];
         setThemePref(next);
         updateButtonUI(next);

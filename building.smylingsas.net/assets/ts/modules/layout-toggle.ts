@@ -5,23 +5,20 @@ export function initLayoutToggle(): void {
 
     if (!gridButton || !listButton || !listGrid) return;
 
-    function setView(view: string): void {
-        if (view === "grid") {
-            listGrid!.classList.remove("list-view");
-            gridButton!.classList.add("active");
-            listButton!.classList.remove("active");
-            localStorage.setItem("listView", "grid");
-        } else {
-            listGrid!.classList.add("list-view");
-            listButton!.classList.add("active");
-            gridButton!.classList.remove("active");
-            localStorage.setItem("listView", "list");
-        }
+    function setView(view: "grid" | "list"): void {
+        const isGrid = view === "grid";
+        listGrid!.classList.toggle("list-view", !isGrid);
+        gridButton!.classList.toggle("active", isGrid);
+        listButton!.classList.toggle("active", !isGrid);
+        gridButton!.setAttribute("aria-pressed", String(isGrid));
+        listButton!.setAttribute("aria-pressed", String(!isGrid));
+        localStorage.setItem("listView", view);
     }
 
     gridButton.addEventListener("click", (): void => setView("grid"));
     listButton.addEventListener("click", (): void => setView("list"));
 
-    const savedView = localStorage.getItem("listView") || "grid";
+    const storedView = localStorage.getItem("listView");
+    const savedView = storedView === "list" ? "list" : "grid";
     setView(savedView);
 }

@@ -43,3 +43,9 @@
     background-color: var(--hover-bg);
     border-radius: var(--default-border-radius);
 }
+
+.header-nav-button:focus-visible,
+.layout-button:focus-visible {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 2px;
+}
