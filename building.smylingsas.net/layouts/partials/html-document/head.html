@@ -1,5 +1,7 @@
 <meta charset="utf-8" />
-<meta name="description" content="{{ .Params.description | default .Site.Params.description }}">
+{{- $fallbackDescription := printf "%s — %s" .Title .Site.Params.description -}}
+{{- $description := .Description | default .Params.subtitle | default .Summary | default $fallbackDescription | plainify | htmlUnescape | strings.TrimSpace | truncate 160 -}}
+<meta name="description" content="{{ $description }}">
 <meta name="application-name" content="Smylingsas.net">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="{{ $.Site.Params.themecolor }}">
@@ -76,12 +78,10 @@
 </script>
 
 <!-- CSS (SCSS) -->
-{{- $scss := resources.Get "css/main.scss" | toCSS -}}
+{{- $scss := resources.Get "css/main.scss" | css.Sass (dict "transpiler" "dartsass") -}}
 {{- if hugo.IsProduction -}}
   {{- $scss = $scss | minify | fingerprint -}}
 {{- end -}}
 
 <link rel="stylesheet" href="/pagefind/pagefind-ui.css">
 <link rel="stylesheet" href="{{ $scss.RelPermalink }}" {{ with $scss.Data.Integrity }}integrity="{{ . }}" crossorigin="anonymous"{{ end }}>
-
-
