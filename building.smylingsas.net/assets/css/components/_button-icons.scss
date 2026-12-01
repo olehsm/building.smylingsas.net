@@ -44,6 +44,15 @@
     border-radius: var(--default-border-radius);
 }
 
+.header-nav-button[hidden] {
+    display: none;
+}
+
+.install-app-button {
+    color: var(--text-color);
+    white-space: nowrap;
+}
+
 .header-nav-button:focus-visible,
 .layout-button:focus-visible {
     outline: 2px solid var(--secondary-color);

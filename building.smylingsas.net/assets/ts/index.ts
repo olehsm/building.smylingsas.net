@@ -5,6 +5,7 @@ import { initNetwork, updateNetworkInfo } from "./modules/network";
 import { initBattery, updateBatteryInfo } from "./modules/battery";
 import { initTheme, wireThemeToggle } from "./modules/theme";
 import { initLayoutToggle } from "./modules/layout-toggle";
+import { initInstallPrompt } from "./modules/install-prompt";
 
 function onReady(): void {
     initLazyImages();
@@ -14,6 +15,7 @@ function onReady(): void {
     initBattery();
     initTheme();
     initLayoutToggle();
+    initInstallPrompt();
     wireThemeToggle();
 
     addModalOpenListener((modalId: string): void => {
