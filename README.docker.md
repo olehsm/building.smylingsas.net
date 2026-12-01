@@ -34,9 +34,10 @@ pnpm install
 pnpm start   # runs `hugo server` (live reload)
 ```
 
-The dev container enables the `pnpm` command automatically. On a local Node.js
-installation with Corepack, enable it once with `corepack enable pnpm`; then use
-`pnpm` directly.
+The dev container and Docker build stage use Node.js 26. The dev container
+installs Corepack and enables `pnpm` automatically. For a local Node.js 26
+installation, install Corepack with `npm install --global corepack@0.36.0`, then
+run `corepack enable pnpm` and use `pnpm` directly.
 
 Security and maintenance
 ------------------------

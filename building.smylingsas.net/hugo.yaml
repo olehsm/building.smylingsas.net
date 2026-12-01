@@ -1,4 +1,4 @@
-languageCode: nb #ISO 639-1 Language Codes
+locale: nb # BCP 47 language tag
 author: Ole Halvor Smylingsås
 enableRobotsTXT: true
 module:
@@ -23,6 +23,9 @@ markup:
 canonifyURLs: false
 uglyURLs: false
 enableGitInfo: true
+security:
+    allowContent:
+        - "^text/(html|markdown)$"
 menu:
     main:
         - name: "Home"

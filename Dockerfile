@@ -1,4 +1,7 @@
-FROM node:20-bullseye AS builder
+FROM node:26 AS builder
+
+RUN npm install --global corepack@0.36.0 \
+    && corepack enable pnpm
 
 # Allow overriding HUGO_VERSION at build time with --build-arg HUGO_VERSION=...
 ARG HUGO_VERSION

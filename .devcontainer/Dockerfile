@@ -1,7 +1,13 @@
-FROM node:22
+FROM node:26
+
+# Share Corepack's cache with the non-root dev-container user.
+ENV COREPACK_HOME=/home/node/.cache/node/corepack
 
 # Make the Corepack-managed pnpm command available directly.
-RUN corepack enable pnpm
+RUN npm install --global corepack@0.36.0 \
+    && corepack enable pnpm \
+    && COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack prepare pnpm@10.9.0 --activate \
+    && chown -R node:node "$COREPACK_HOME"
 
 # Install basic development tools
 RUN apt update && apt install -y less man-db sudo

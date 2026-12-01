@@ -8,25 +8,27 @@
     "license": "ISC",
     "description": "",
     "hugo-bin": {
-        "buildTags": "extended"
+        "buildTags": "extended",
+        "version": "0.170.1"
     },
     "scripts": {
-        "start": "tsc --watch & hugo server --environment development --disableFastRender --ignoreCache --noHTTPCache --buildDrafts --cleanDestinationDir",
+        "start": "tsc --watch & DART_SASS_BINARY=sass PATH=\"$PWD/node_modules/.bin:$PATH\" hugo server --environment development --disableFastRender --ignoreCache --noHTTPCache --buildDrafts --cleanDestinationDir",
         "hugo": "hugo",
         "build:ts": "tsc",
         "build:ts:watch": "tsc --watch",
-        "build:dev": "tsc && hugo --environment development",
-        "build:prod": "tsc && hugo --environment production --minify && pagefind --site public",
+        "build:dev": "tsc && DART_SASS_BINARY=sass PATH=\"$PWD/node_modules/.bin:$PATH\" hugo --environment development",
+        "build:prod": "tsc && DART_SASS_BINARY=sass PATH=\"$PWD/node_modules/.bin:$PATH\" hugo --environment production --minify && pagefind --site public",
         "pagefind": "pagefind --site public --output-subdir ../static/pagefind"
     },
     "dependencies": {
-        "hugo-bin": "^0.142.0",
+        "hugo-bin": "^0.167.0",
         "pagefind": "^1.4.0"
     },
     "devDependencies": {
         "@types/node": "^25.9.1",
         "esbuild": "^0.28.0",
         "prettier": "^3.7.3",
+        "sass-embedded": "1.108.2",
         "typescript": "^6.0.3"
     }
 }
