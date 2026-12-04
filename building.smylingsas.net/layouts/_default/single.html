@@ -28,6 +28,13 @@
                 {{ partial "card-image.html" (dict "page" . "isLCP" true) }}
             </section>
 
+            {{ if .TableOfContents }}
+                <section class="article-toc">
+                    <h2>I denne posten finner du</h2>
+                    {{ .TableOfContents }}
+                </section>
+            {{ end }}
+
             <section class="article-content" data-pagefind-body>
                 {{- .Content -}}
             </section>
